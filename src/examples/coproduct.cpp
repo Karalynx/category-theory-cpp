@@ -39,16 +39,35 @@ Function<std::string, ParseResult> parse =
     }
 };
 
-Function<ParseResult, std::string> show_result =
-    [](const ParseResult& result)
+template<typename C>
+Function<ParseResult, C> branch(
+    Function<ParseSuccess, C> f,
+    Function<ParseError, C> g
+)
 {
-    if (std::holds_alternative<ParseSuccess>(result))
-        return "Success";
+    return [f, g](const ParseResult& value) -> C {
+        if (std::holds_alternative<ParseSuccess>(value)) {
+            return f(std::get<ParseSuccess>(value));
+        }
 
-    return "Error";
-};
+        return g(std::get<ParseError>(value));
+    };
+}
+
 
 int main(void) {
+    Function<ParseSuccess, std::string> success =
+        [](const ParseSuccess& result)
+    {
+        return "Success";
+    };
+    Function<ParseError, std::string> error =
+        [](ParseError error)
+    {
+        return "Error";
+    };
+
+    auto show_result = branch(success, error);
     auto r1 = compose(show_result, parse)("123abc");
     auto r2 = compose(show_result, parse)("abc123");
 

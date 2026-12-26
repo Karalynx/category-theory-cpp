@@ -3,7 +3,7 @@
 #include <algorithm>
 #include "../framework.h"
 
-// Produces a new vector containing the transformed elements.
+// Produces a new vector containing the transformed values.
 template<>
 struct Functor<std::vector>
 {
@@ -27,8 +27,8 @@ struct Functor<std::vector>
     }
 };
 
-// Applies a collection of functions
-// to a collection of values.
+// Applies a vector of functions
+// to a vector of values.
 template<>
 struct Applicative<std::vector> : Functor<std::vector>
 {

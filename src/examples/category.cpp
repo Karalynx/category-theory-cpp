@@ -67,8 +67,8 @@ int main(void) {
     auto clothing = compose(recommended, classify);
     Clothing result = clothing(5.0);
 
-
     std::cout << clothing_to_string(result) << "\n\n";
+
 
     auto left = compose(clothing_to_string, compose(recommended, classify));
     auto right = compose(compose(clothing_to_string, recommended), classify);
@@ -78,6 +78,7 @@ int main(void) {
 
     std::cout << clothing_to_string(ident<Clothing>()(Clothing::Sweater)) << "\n";
 
+    
     Temperature result1 = compose(ident<Temperature>(), classify)(5.0);
     Temperature result2 = compose(classify, ident<double>())(5.0);
 
